@@ -1,0 +1,123 @@
+⚙️ What You’re Doing (Simple Idea)
+
+You will:
+
+Create an Instance Template (a blueprint for VMs)
+Create a Managed Instance Group (MIG) (group of identical VMs)
+Enable Autoscaling
+👉 When CPU > 60%, more VMs are created automatically
+
+All inside Google Cloud
+
+🧠 Key Concepts (Very Easy)
+Instance Template → Predefined VM configuration
+MIG (Managed Instance Group) → Auto-managed group of VMs
+Autoscaling → Automatically adds/removes VMs based on load
+CPU Utilization → Load on VM
+🚀 COMPLETE STEP-BY-STEP GUIDE
+✅ Step 1: Create Instance Template
+Go to:
+Compute Engine → Instance templates
+Click:
+👉 Create Instance Template
+🔹 Fill Details
+Field	Value
+Name	my-template
+Machine type	e2-micro
+Region	leave default
+🔹 Boot Disk
+Field	Value
+OS	Debian / Ubuntu
+🔹 Firewall (IMPORTANT)
+
+✔️ Check:
+
+✅ Allow HTTP traffic
+🔹 Startup Script (Optional but Recommended)
+
+Scroll to:
+👉 Advanced options → Management
+
+Paste:
+
+#! /bin/bash
+apt-get update
+apt-get install -y apache2
+systemctl start apache2
+echo "Hello from MIG" > /var/www/html/index.html
+
+👉 Click Create
+
+🏗️ Step 2: Create Managed Instance Group (MIG)
+Go to:
+Compute Engine → Instance groups
+Click:
+👉 Create Instance Group
+🔹 Configure Group
+Field	Value
+Name	my-mig
+Location	Multiple zones
+Region	us-central1
+🔹 Template
+Field	Value
+Instance template	my-template
+🔹 Autoscaling (IMPORTANT 🔥)
+
+Find:
+👉 Autoscaling
+
+Set:
+
+Field	Value
+Autoscaling mode	ON
+Minimum instances	1
+Maximum instances	5
+Autoscaling metric	CPU utilization
+Target CPU utilization	60%
+
+👉 Click Create
+
+🎉 DONE!
+
+Now you have:
+
+Instance Template ✅
+Managed Instance Group ✅
+Autoscaling at 60% CPU ✅
+🔍 Step 3: Verify MIG
+Go to:
+Instance groups
+Click:
+👉 my-mig
+
+You will see:
+
+Running instances
+Autoscaling enabled
+📊 Step 4: Monitor Scaling
+
+Go to:
+
+👉 Monitoring → Metrics Explorer
+
+Check:
+
+CPU usage
+Instance count
+🧪 Optional (Test Autoscaling)
+
+To simulate load:
+
+SSH into VM
+Run:
+sudo apt-get install -y stress
+stress --cpu 2 --timeout 300
+
+👉 This increases CPU usage → MIG creates more VMs
+
+⚠️ Common Mistakes
+
+❌ Forgetting to enable autoscaling
+❌ Wrong CPU percentage (must be 60%)
+❌ Not selecting instance template
+❌ Not allowing HTTP traffic
